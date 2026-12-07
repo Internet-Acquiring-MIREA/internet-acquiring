@@ -19,3 +19,13 @@ class Transaction(Base):
     merchant_id = mapped_column(ForeignKey("merchants.id"), nullable=False)
     amount = mapped_column(Numeric(12, 2), nullable=False)
     status = mapped_column(String(20), nullable=False)
+
+class Refund(Base):
+    __tablename__ = "refunds"
+
+    id = mapped_column(Integer, primary_key=True)
+    transaction_id = mapped_column(
+        ForeignKey("transactions.id"), nullable=False
+    )
+    amount = mapped_column(Numeric(12, 2), nullable=False)
+    status = mapped_column(String(20), nullable=False)
