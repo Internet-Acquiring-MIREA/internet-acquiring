@@ -1,7 +1,6 @@
 from alembic import context
 
 from backend.app.core.database import Base, engine
-
 from backend.app.models import payment  # noqa: F401
 
 target_metadata = Base.metadata
